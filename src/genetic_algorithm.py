@@ -1,5 +1,20 @@
 
 import numpy as np
+import sys
+from pathlib import Path
+
+# Find the project root
+project_root = Path.cwd().resolve()
+
+if project_root.name == "notebooks":
+    project_root = project_root.parent
+
+# Add project root to Python module search path
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
+
+print("Project root:", project_root)
+print("Source directory exists:", (project_root / "src").exists())
 
 from src.route_evaluator import calculate_route_distance
 
