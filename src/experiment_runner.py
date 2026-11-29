@@ -2,8 +2,21 @@
 import json
 import time
 from pathlib import Path
-
+import sys
 import pandas as pd
+
+# Find the project root
+project_root = Path.cwd().resolve()
+
+if project_root.name == "notebooks":
+    project_root = project_root.parent
+
+# Add project root to Python module search path
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
+
+print("Project root:", project_root)
+print("Source directory exists:", (project_root / "src").exists())
 
 from src.data_loader import load_cities
 from src.distance import calculate_distance_matrix
